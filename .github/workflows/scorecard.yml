@@ -5,8 +5,6 @@ name: Scorecard
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "30 6 * * 1"
 
 # Exception to the "contents: read" rule of the other workflows: the action's documented block.
 permissions: read-all

@@ -67,11 +67,11 @@ GitHub Actions runs three workflows. Every action is pinned to a commit SHA and 
 | Check | Workflow | Runs on | What it does |
 | :--- | :--- | :--- | :--- |
 | `build` | `ci.yml` | push to `main`, pull requests | `npm ci`, lint, typecheck, unit tests with coverage thresholds, `next build` (Node from `.nvmrc`) |
-| `scan` | `security.yml` | push to `main`, pull requests, weekly, manual | gitleaks (full history), Semgrep (TypeScript, React, Next.js, GitHub Actions rules), zizmor (workflow audit), Trivy (`package-lock.json` vulnerabilities), dependency review on PRs |
-| `sbom` | `security.yml` | push to `main`, weekly, manual | CycloneDX SBOM kept as a workflow artifact |
-| `scorecard` | `scorecard.yml` | push to `main`, weekly | OpenSSF Scorecard, results in code scanning |
+| `scan` | `security.yml` | push to `main`, pull requests, manual | gitleaks (full history), Semgrep (TypeScript, React, Next.js, GitHub Actions rules), zizmor (workflow audit), Trivy (`package-lock.json` vulnerabilities), dependency review on PRs |
+| `sbom` | `security.yml` | push to `main`, manual | CycloneDX SBOM kept as a workflow artifact |
+| `scorecard` | `scorecard.yml` | push to `main` | OpenSSF Scorecard, results in code scanning |
 
-`build` and `scan` are required on `main` by a repository ruleset. Blocking thresholds: any gitleaks finding, Semgrep `ERROR`/`WARNING`, zizmor `medium` and above, Trivy `high`/`critical` vulnerabilities that have a fix, newly added dependencies with `high`/`critical` advisories. Dependabot opens weekly grouped PRs for npm (minor/patch) and GitHub Actions.
+`build` and `scan` are required on `main` by a repository ruleset. Blocking thresholds: any gitleaks finding, Semgrep `ERROR`/`WARNING`, zizmor `medium` and above, Trivy `high`/`critical` vulnerabilities that have a fix, newly added dependencies with `high`/`critical` advisories.
 
 To report a vulnerability, see [SECURITY.md](SECURITY.md).
 

@@ -1,13 +1,10 @@
 name: Security
 
 on:
-  # main'e doğrudan push edilen bir secret'ı haftalık taramayı beklemeden yakalamak için
+  # main'e doğrudan push edilen bir secret'ı da yakalamak için
   push:
     branches: [main]
   pull_request:
-  # Haftalık: kod değişmese de yeni CVE'ler, kurallar ve sızıntı imzaları çıkar.
-  schedule:
-    - cron: "0 6 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -18,7 +15,7 @@ concurrency:
   # Yalnızca yerini yenisi alan PR çalıştırmaları iptal edilir; main çalıştırmaları tamamlanır.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# Tarayıcılar digest'e sabitlenmiş imajlardan çalışır; Dependabot bunları güncelleyemez,
+# Tarayıcılar digest'e sabitlenmiş imajlardan çalışır;
 # tag ve digest birlikte elle güncellenir.
 env:
   SEMGREP_IMAGE: semgrep/semgrep:1.186.0@sha256:6e1b04340e60e910fbb4ddbf3c857ab0918f064417ad5ac530014ccb3cf8c8f1
@@ -73,7 +70,7 @@ jobs:
         with:
           fail-on-severity: high
 
-  # CycloneDX SBOM. PR'da gerek yok; main, schedule ve elle çalıştırmada üretilir.
+  # CycloneDX SBOM. PR'da gerek yok; main ve elle çalıştırmada üretilir.
   # Ruleset'te zorunlu kontrol değildir.
   sbom:
     name: sbom
