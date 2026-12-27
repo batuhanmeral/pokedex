@@ -1,6 +1,6 @@
 # Pokedex
 
-A web encyclopedia of all 1025 Pokemon from the first nine generations, in Turkish and English. The data comes from [PokeAPI](https://pokeapi.co).
+Browse all 1025 Pokemon from the first nine generations, in Turkish and English. The data comes from [PokeAPI](https://pokeapi.co).
 
 **[Open the live application](https://pokedex-batuhanmeral.vercel.app/tr)**
 
